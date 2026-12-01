@@ -17,7 +17,7 @@ function check_object_type () {
 		break;
 		
 		case sMC_Up :
-			oCheck_Main.y = oMC.y - sprite_get_height(sMC_Up)/2;
+			oCheck_Main.y = oMC.y - sprite_get_height(sMC_Up)/4;
 			oCheck_Main.x = oMC.x;
 		break;
 	}
