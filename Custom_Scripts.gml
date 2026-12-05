@@ -23,3 +23,34 @@ function check_object_type () {
 	}
 		
 }
+
+function interact () {
+	if (mouse_left) {
+		switch (target_type) {
+			case CLASS.PRODUCE :
+				if (place_meeting(x,y,oApples)) {
+					oApples.image_index++;
+				}
+				else if (place_meeting(x,y,oLemons)) {
+					oLemons.image_index++;
+				}
+				else if (place_meeting(x,y,oLimes)) {
+					oLimes.image_index++;
+				}
+				else if (place_meeting(x,y,oOranges)) {
+					oOranges.image_index++;
+				}
+				else if (place_meeting(x,y,oRed_Onions)) {
+					oRed_Onions.image_index++;
+				}
+				else if (place_meeting(x,y,oWhite_Onions)) {
+					oWhite_Onions.image_index++;
+				}
+			break;
+			
+			case CLASS.NPC :
+			
+			break;
+		}
+	}	
+}
