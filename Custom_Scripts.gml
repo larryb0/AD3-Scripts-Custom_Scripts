@@ -28,8 +28,19 @@ function interact () {
 	if (mouse_left) {
 		switch (target_type) {
 			case CLASS.PRODUCE :
+				var check_stat_max = oMC.player.stats.produce_carrying_capacity;
+				var apples_inv = oMC.player.inventory.produce.apples;
+				var lemons_inv = oMC.player.inventory.produce.lemons;
+				var limes_inv = oMC.player.inventory.produce.limes;
+				var oranges_inv = oMC.player.inventory.produce.oranges;
+				var red_onions_inv = oMC.player.inventory.produce.red_onions;
+				var white_onions_inv = oMC.player.inventory.produce.white_onions;
+				//show_debug_message(string("START Total on hand ") + string(oMC.totals.inventory.produce))				
 				if (place_meeting(x,y,oApples)) {
-					oApples.image_index++;
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oApples.image_index++;
+						oMC.player.inventory.produce.apples++;
+					}
 				}
 				else if (place_meeting(x,y,oLemons)) {
 					oLemons.image_index++;
@@ -46,6 +57,9 @@ function interact () {
 				else if (place_meeting(x,y,oWhite_Onions)) {
 					oWhite_Onions.image_index++;
 				}
+				//show_debug_message(string("END Apples on hand ") + string(oMC.player.inventory.produce.apples))
+
+				
 			break;
 			
 			case CLASS.NPC :
