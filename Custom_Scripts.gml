@@ -74,7 +74,7 @@ function interact () {
 				
 			break;
 			
-			case CLASS.NPC :
+			case CLASS.SHOPKEEPER :
 			
 			break;
 		}
