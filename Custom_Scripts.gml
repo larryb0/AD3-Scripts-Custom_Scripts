@@ -71,7 +71,40 @@ function interact () {
 				}
 				//show_debug_message(string("END Apples on hand ") + string(oMC.player.inventory.produce.apples))
 				//show_debug_message(string("END Total on hand ") + string(oMC.totals.inventory.produce))	
-				
+			break;
+			
+			case CLASS.BACKROOM_PRODUCE :
+				if (place_meeting(x,y,oBack_Apples)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.apples++;
+					}
+				}
+				else if (place_meeting(x,y,oBack_Lemons)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.lemons++;
+					}					
+				}
+				else if (place_meeting(x,y,oBack_Limes)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.limes++;
+					}					
+				}
+				else if (place_meeting(x,y,oBack_Oranges)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.oranges++;
+						show_debug_message("TEST");
+					}					
+				}
+				else if (place_meeting(x,y,oBack_Red_Onions)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.red_onions++;
+					}					
+				}
+				else if (place_meeting(x,y,oBack_White_Onions)) {
+					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
+						oMC.player.inventory.produce.white_onions++;
+					}					
+				}
 			break;
 			
 			case CLASS.SHOPKEEPER :
