@@ -75,8 +75,62 @@ function interact () {
 			break;
 			
 			case CLASS.SHOPKEEPER :
-			
+				with (oSkeleton) {
+					state_switch(state_request_phase_one);
+					requestor_id = oMC.id;
+				}
 			break;
 		}
-	}	
+	}
+	
+	if (mouse_right) {
+		switch (target_type) {
+			case CLASS.PRODUCE:
+				if (place_meeting(x,y,oApples)) {
+					if (oApples.image_index > 0 and oMC.player.inventory.produce.apples > 0) {
+						oApples.image_index--;
+						oMC.player.inventory.produce.apples--;
+					}
+				}
+				else if (place_meeting(x,y,oLemons)) {
+					if (oLemons.image_index > 0 and oMC.player.inventory.produce.lemons > 0) {
+						oLemons.image_index--;
+						oMC.player.inventory.produce.lemons--;
+					}
+				}
+				else if (place_meeting(x,y,oLimes)) {
+
+					if (oLimes.image_index > 0 and oMC.player.inventory.produce.limes > 0) {
+						oLimes.image_index--;
+						oMC.player.inventory.produce.limes--;
+					}					
+				}
+				else if (place_meeting(x,y,oOranges)) {
+
+					if (oOranges.image_index > 0 and oMC.player.inventory.produce.oranges > 0) {
+						oOranges.image_index--;
+						oMC.player.inventory.produce.oranges--;
+					}					
+				}
+				else if (place_meeting(x,y,oRed_Onions)) {
+
+					if (oRed_Onions.image_index > 0 and oMC.player.inventory.produce.red_onions > 0) {
+						oRed_Onions.image_index--;
+						oMC.player.inventory.produce.red_onions--;
+					}
+				}
+				else if (place_meeting(x,y,oWhite_Onions)) {
+
+					if (oWhite_Onions.image_index > 0 and oMC.player.inventory.produce.white_onions > 0) {
+						oWhite_Onions.image_index--;
+						oMC.player.inventory.produce.white_onions--;
+					}
+				}				
+			break;
+			
+			case CLASS.SHOPKEEPER:
+			
+			break;
+		}	
+	}
 }
