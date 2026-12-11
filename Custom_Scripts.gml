@@ -108,7 +108,7 @@ function interact () {
 			break;
 			
 			case CLASS.SHOPKEEPER :
-				with (oSkeleton) {
+				with (oShopkeep) {
 					state_switch(state_request_phase_one);
 					requestor_id = oMC.id;
 				}
