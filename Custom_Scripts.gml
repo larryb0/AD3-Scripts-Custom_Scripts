@@ -167,3 +167,38 @@ function interact () {
 		}	
 	}
 }
+
+function create_shopping_list_NPC () {
+	randomize();
+	var random_number = irandom_range(1,6);
+	var shopping_list_alpha = array_create(random_number);
+	for (var i = 0; i < random_number; i++) {
+		var random_item_number = irandom_range(1,6);
+		switch (random_item_number) {
+			case 1 :
+				array_set(shopping_list_alpha,i,oApples);
+			break;
+			
+			case 2 :
+				array_set(shopping_list_alpha,i,oLemons);
+			break;
+			
+			case 3 :
+				array_set(shopping_list_alpha,i,oLimes);
+			break;
+			
+			case 4 :
+				array_set(shopping_list_alpha,i,oRed_Onions);
+			break;
+			
+			case 5 :
+				array_set(shopping_list_alpha,i,oWhite_Onions);
+			break;
+			
+			case 6 :
+				array_set(shopping_list_alpha,i,oOranges);
+			break;
+		}
+	}
+	return shopping_list_alpha;
+}
