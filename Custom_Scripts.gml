@@ -109,8 +109,9 @@ function interact () {
 			
 			case CLASS.SHOPKEEPER :
 				with (oShopkeep) {
-					state_switch(state_request_phase_one);
-					requestor_id = oMC.id;
+					//state_switch(state_request_phase_one);
+					//requestor_id = oMC.id;
+					minigame_live = true;
 				}
 			break;
 		}
