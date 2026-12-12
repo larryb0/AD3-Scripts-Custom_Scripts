@@ -27,8 +27,7 @@ function check_object_type () {
 function interact () {
 	if (mouse_left) {
 		switch (target_type) {
-			case CLASS.PRODUCE :
-				//show_debug_message(string("START Total on hand ") + string(oMC.totals.inventory.produce))				
+			case CLASS.PRODUCE :	
 				if (place_meeting(x,y,oApples)) {
 					if (oMC.totals.inventory.produce < oMC.player.stats.produce_carrying_capacity) {
 						oApples.image_index++;
@@ -69,8 +68,6 @@ function interact () {
 						oMC.player.inventory.produce.white_onions++;
 					}
 				}
-				//show_debug_message(string("END Apples on hand ") + string(oMC.player.inventory.produce.apples))
-				//show_debug_message(string("END Total on hand ") + string(oMC.totals.inventory.produce))	
 			break;
 			
 			case CLASS.BACKROOM_PRODUCE :
@@ -109,9 +106,7 @@ function interact () {
 			
 			case CLASS.SHOPKEEPER :
 				with (oShopkeep) {
-					//state_switch(state_request_phase_one);
-					//requestor_id = oMC.id;
-					minigame_live = true;
+					minigame.live = true;
 				}
 			break;
 		}
